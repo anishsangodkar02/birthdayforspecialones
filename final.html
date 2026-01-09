@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 🎉</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #ffecd2, #fcb69f);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* START SCREEN */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  background: #ff4f81;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.start-screen h1 {
+  font-size: 2.5rem;
+  animation: pulse 1.2s infinite;
+}
+
+/* MAIN CONTENT */
+.main {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  animation: pop 1s ease;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="start-screen" onclick="startSurprise()">
+  <h1>🎉 Tap to Start 🎉</h1>
+  <p>Special surprise waiting 💖</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="main">
+  <div class="box">
+    <h1>🎂 Happy Birthday 🎉</h1>
+    <p>May all your dreams come true ❤️</p>
+    <h2>🎊 Enjoy Your Day 🎊</h2>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startSurprise() {
+  document.querySelector(".start-screen").style.display = "none";
+  document.getElementById("main").style.display = "flex";
+
+  let music = document.getElementById("music");
+  music.play();
+
+  for (let i = 0; i < 70; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background =
+      ["#ff4f81", "#6a11cb", "#28a745", "#ffc107"][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+</body>
+</html>

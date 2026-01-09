@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task 1 😎</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.right {
+  background: #28a745;
+  color: white;
+}
+
+.wrong {
+  background: #dc3545;
+  color: white;
+}
+
+.shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+  <h2>🎯 Task 1</h2>
+  <p>When is my birthday? 🎂</p>
+
+  <button class="wrong" onclick="wrong()">10 June</button>
+  <button class="right" onclick="right()">20 July</button>
+</div>
+
+<script>
+function wrong() {
+  let box = document.getElementById("box");
+  box.classList.add("shake");
+  setTimeout(() => box.classList.remove("shake"), 500);
+  alert("❌ Nope! Try again 😜");
+}
+
+function right() {
+  alert("🎉 Correct! Next surprise waiting...");
+  window.location.href = "final.html";
+}
+</script>
+
+</body>
+</html>
